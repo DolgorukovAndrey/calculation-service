@@ -77,5 +77,20 @@ public class CalculationsService {
     public List<Payments> getPaymentsByEmployeeId(Integer employeeId){
         return paymentsRepository.findAllByEmployeeId(employeeId);
     }
+
+    public void calculateAll(LocalDate date) {
+        List<Integer> activeId = employeeRepository.findActiveEmployeeId();
+        if (activeId == null) {
+            throw new RuntimeException("Трудоустроенных сотрудников нет");
+        }
+        float i = 0;
+        for (Integer id : activeId) {
+            try {
+                i = calculatePayments(id, date);
+            } catch (RuntimeException e){
+                System.out.println("Сотрудник " + id + " пропущен: " + e.getMessage());
+            }
+        }
+    }
 }
 

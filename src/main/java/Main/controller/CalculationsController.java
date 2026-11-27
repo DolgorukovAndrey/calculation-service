@@ -36,4 +36,10 @@ public class CalculationsController {
     public List<Payments> getPaymentsById(@PathVariable Integer employeeId){
         return calculationsService.getPaymentsByEmployeeId(employeeId);
     }
+
+    @PostMapping("/fillAll")
+    public void fillAll() {
+        calculationsService.calculateAll(LocalDate.now());
+    }
+
 }
